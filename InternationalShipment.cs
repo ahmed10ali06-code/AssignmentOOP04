@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using AssignmentOOP04.interfaces;
 
 namespace AssignmentOOP04
 {
-    internal class InternationalShipment : Shipment
+    internal class InternationalShipment : Shipment, ITrackable
     {
         private string destinationCountry;
         private decimal customsFee;
@@ -59,6 +60,12 @@ namespace AssignmentOOP04
         public virtual void GenerateCustomsReport()
         {
 
+        }
+
+        public string GetTrackingStatus()
+        {
+
+            return $"Shipment {TrackingCode} is been Delivered";
         }
     }
 }

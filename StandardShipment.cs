@@ -1,16 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using AssignmentOOP04.interfaces;
 
 namespace AssignmentOOP04
 {
-    internal class StandardShipment : Shipment
+    internal class StandardShipment : Shipment, ITrackable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
 
         }
         public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
+
+        public string GetTrackingStatus()
+        {
+
+            return $" Shipment {TrackingCode} is ready";
+        }
+        
 
         public override void PrintShipment()
         {
@@ -21,5 +29,6 @@ namespace AssignmentOOP04
             Console.WriteLine($"Destination:        {Destination.GetFullAddress()}");
             Console.WriteLine($"EstimatedCost:      {EstimatedCost}");
         }
+
     }
 }

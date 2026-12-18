@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using AssignmentOOP04.interfaces;
 
 namespace AssignmentOOP04
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipment, ITrackable
     {
         private decimal extraFee;
         public decimal ExtraFee
@@ -36,6 +37,12 @@ namespace AssignmentOOP04
             Console.WriteLine($"Destination:        {Destination.GetFullAddress()}");
             Console.WriteLine($"EstimatedCost:      {EstimatedCost}");
             Console.WriteLine($"Extra Fee:      {extraFee}");
+        }
+
+        public string GetTrackingStatus()
+        {
+
+            return $" Shipment {TrackingCode} is Out for Delivery";
         }
     }
 }
