@@ -5,13 +5,18 @@ using AssignmentOOP04.interfaces;
 
 namespace AssignmentOOP04
 {
-    internal class StandardShipment : Shipment, ITrackable
+    internal class StandardShipment : Shipment, ITrackable, IInsurable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
 
         }
         public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost*0.05m;
+        }
 
         public string GetTrackingStatus()
         {
