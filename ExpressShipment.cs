@@ -22,8 +22,8 @@ namespace AssignmentOOP04
                 }
             }
         }
-        public ExpressShipment(string trackingCode, string description, decimal weight, decimal delivaryfee, DeliveryAddress destination, decimal extraFee) :
-            base(trackingCode, description, weight, delivaryfee, destination)
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal delivaryfee, decimal extraFee) :
+            base(trackingCode, description, weight, delivaryfee )
         {
             ExtraFee = extraFee;
         }
@@ -32,9 +32,6 @@ namespace AssignmentOOP04
         {
             Console.WriteLine($"TrackingCode:       {TrackingCode}");
             Console.WriteLine($"Description:        {Description}");
-            Console.WriteLine($"Weight:             {Weight}");
-            Console.WriteLine($"DeliveryFee:        {DeliveryFee}");
-            Console.WriteLine($"Destination:        {Destination.GetFullAddress()}");
             Console.WriteLine($"EstimatedCost:      {EstimatedCost}");
             Console.WriteLine($"Extra Fee:      {extraFee}");
         }

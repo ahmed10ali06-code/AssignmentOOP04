@@ -7,7 +7,7 @@ namespace AssignmentOOP04
 {
     internal class StandardShipment : Shipment, ITrackable, IInsurable
     {
-        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee) : base(trackingCode, description, weight, deliveryFee )
         {
 
         }
@@ -15,7 +15,9 @@ namespace AssignmentOOP04
 
         public decimal CalculateInsurance()
         {
-            return EstimatedCost*0.05m;
+            decimal Cost = EstimatedCost * 0.05m;
+
+            return Cost;
         }
 
         public string GetTrackingStatus()
@@ -29,9 +31,6 @@ namespace AssignmentOOP04
         {
             Console.WriteLine($"TrackingCode:       {TrackingCode}");
             Console.WriteLine($"Description:        {Description}");
-            Console.WriteLine($"Weight:             {Weight}");
-            Console.WriteLine($"DeliveryFee:        {DeliveryFee}");
-            Console.WriteLine($"Destination:        {Destination.GetFullAddress()}");
             Console.WriteLine($"EstimatedCost:      {EstimatedCost}");
         }
 

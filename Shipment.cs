@@ -12,7 +12,6 @@ namespace AssignmentOOP04
         private string description;
         private decimal weight;
         private decimal deliveryFee;
-        private DeliveryAddress destination;
 
         public string TrackingCode
         {
@@ -78,11 +77,7 @@ namespace AssignmentOOP04
 
             }
         }
-        public DeliveryAddress Destination
-        {
-            get { return destination; }
-            set { destination = value; }
-        }
+
         public abstract decimal EstimatedCost
         {
             get; 
@@ -94,15 +89,14 @@ namespace AssignmentOOP04
             Description = "Unknown";
             Weight = 1;
             DeliveryFee = 50;
-            Destination = new DeliveryAddress("Unknown", "Unknown", 0);
         }
-        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee  )
         {
             TrackingCode = trackingCode;
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
-            Destination = destination;
+
         }
 
         public void UpdateDeliveryFee(decimal newFee)

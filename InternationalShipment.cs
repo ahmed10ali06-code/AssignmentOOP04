@@ -39,8 +39,8 @@ namespace AssignmentOOP04
             }
 
         }
-        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
-            DeliveryAddress destination, string destinationCountry, decimal customsFee) : base(trackingCode, description, weight, deliveryFee, destination)
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee
+             , string destinationCountry, decimal customsFee) : base(trackingCode, description, weight, deliveryFee )
         {
             CustomsFee = customsFee;
             DestinationCountry = destinationCountry;
@@ -49,13 +49,8 @@ namespace AssignmentOOP04
         public override void PrintShipment()
         {
             Console.WriteLine($"TrackingCode:             {TrackingCode}");
-            Console.WriteLine($"Description:              {Description}");
-            Console.WriteLine($"Weight:                   {Weight}");
-            Console.WriteLine($"DeliveryFee:              {DeliveryFee}");
-            Console.WriteLine($"Destination:              {Destination.GetFullAddress()}");
             Console.WriteLine($"EstimatedCost:            {EstimatedCost}"); ;
             Console.WriteLine($"Destination Country:      {destinationCountry}"); ;
-            Console.WriteLine($"Customs Fee:              {customsFee}"); ;
         }
         public virtual void GenerateCustomsReport()
         {
@@ -65,7 +60,7 @@ namespace AssignmentOOP04
         public string GetTrackingStatus()
         {
 
-            return $"Shipment {TrackingCode} is been Delivered";
+            return $" Shipment {TrackingCode} is been Delivered";
         }
         public decimal CalculateInsurance()
         {
